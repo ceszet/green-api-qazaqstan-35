@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru" data-theme="qazaqstan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eff7f8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.green-api.com https://*.api.green-api.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>GREEN-API QAZAQSTAN 35</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  
+  <main class="shell">
+    <header class="topbar">
+      <div class="intro">
+        <div class="intro-copy">
+          <h1>Тестирование <span>GREEN-API</span></h1>
+          <p>Подключитесь к своему инстансу WhatsApp и проверьте методы API</p>
+        </div>
+        <div class="hero-art" aria-label="35 лет Независимости Казахстана, 1991–2026. Художественная композиция архитектуры Астаны и Алматы" role="img">
+          <div class="anniversary-mark" aria-hidden="true">
+            <span class="national-mark"><img class="national-ornament" src="assets/qazaqstan-ornament.png" alt="" width="825" height="1907" decoding="async"></span>
+            <div class="anniversary-type">
+              <strong>35</strong>
+              <span>1991–2026</span>
+            </div>
+          </div>
+          <img class="skyline" src="assets/qazaqstan-skyline.png" alt="" width="2172" height="724" decoding="async">
+        </div>
+      </div>
+    </header>
+    <div class="dashboard">
+      <div class="panel control">
+        <form id="connection" autocomplete="off" class="section">
+          <h2>Подключение</h2>
+          <label for="apiUrl">apiUrl</label>
+          <input id="apiUrl" type="url" value="https://api.green-api.com" maxlength="200" spellcheck="false" required>
+          <label for="idInstance">idInstance</label>
+          <input id="idInstance" inputmode="numeric" placeholder="Номер инстанса" maxlength="30" required>
+          <label for="apiTokenInstance">apiTokenInstance</label>
+          <div class="secret-wrap">
+            <input id="apiTokenInstance" type="password" placeholder="Ключ доступа" autocomplete="off" spellcheck="false" maxlength="256" required>
+            <button class="reveal" id="revealToken" type="button" aria-label="Показать токен" aria-pressed="false">Показать</button>
+          </div>
+          <p class="small-note">Используйте параметры из личного кабинета. Токен не сохраняется.</p>
+        </form>
+        <section class="section">
+          <h2>Информация об инстансе</h2>
+          <div class="method-pair">
+            <button class="method read" type="button" data-method="getSettings"><span class="verb">GET</span><span>getSettings</span><span class="arrow" aria-hidden="true">→</span></button>
+            <button class="method read" type="button" data-method="getStateInstance"><span class="verb">GET</span><span>getStateInstance</span><span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+        </section>
+        <form id="messageForm" class="section" autocomplete="off">
+          <h2>Отправить сообщение</h2>
+          <label for="messagePhone">Номер телефона</label>
+          <input id="messagePhone" type="tel" placeholder="77771234567" maxlength="40" required>
+          <label for="messageText">Сообщение</label>
+          <textarea id="messageText" rows="3" placeholder="Привет! Это тестовое сообщение." maxlength="20000" required></textarea>
+          <button class="method send" type="submit" data-method="sendMessage"><span class="verb">POST</span><span>sendMessage</span><span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+        <form id="fileForm" class="section" autocomplete="off">
+          <h2>Отправить файл</h2>
+          <label for="filePhone">Номер телефона</label>
+          <input id="filePhone" type="tel" placeholder="77771234567" maxlength="40" required>
+          <label for="fileUrl">URL файла</label>
+          <input id="fileUrl" type="url" placeholder="https://example.com/image.png" maxlength="2048" spellcheck="false" required>
+          <label for="fileName">Имя файла (необязательно)</label>
+          <input id="fileName" placeholder="image.png" maxlength="255">
+          <button class="method send" type="submit" data-method="sendFileByUrl"><span class="verb">POST</span><span>sendFileByUrl</span><span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <section class="panel response-panel" aria-label="Ответ GREEN-API">
+        <header class="response-header">
+          <div><h2>Ответ API</h2></div>
+          <div class="tools">
+            <button class="tool" id="copyResponse" type="button" disabled>Копировать</button>
+            <button class="tool" id="clearResponse" type="button" disabled>Очистить</button>
+          </div>
+        </header>
+        <div class="console">
+          <div class="console-bar">
+            <span class="console-indicator" id="consoleIndicator" aria-hidden="true"></span>
+            <span id="status" role="status" aria-live="polite">Ожидание запроса</span>
+          </div>
+          <textarea id="response" readonly aria-label="Ответ GREEN-API" spellcheck="false" placeholder="Здесь появится JSON-ответ."></textarea>
+        </div>
+        <p id="deliveryNote" class="delivery-note" hidden>Запрос принят сервисом. Наличие idMessage не гарантирует доставку - проверьте WhatsApp.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
