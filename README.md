@@ -2,8 +2,6 @@
 
 Статическое веб-приложение для проверки методов WhatsApp GREEN-API, реализованное в рамках тестового задания.
 
-**Демонстрация:** [GREEN-API QAZAQSTAN 35](https://ceszet.github.io/green-api-qazaqstan-35/)
-
 ## Интерфейс
 
 ![GREEN-API QAZAQSTAN 35](docs/screenshots/interface.png)
@@ -34,6 +32,9 @@ green-api-qazaqstan-35/
 ├── assets/
 │   ├── qazaqstan-ornament.png
 │   └── qazaqstan-skyline.png
+├── docs/
+│   └── screenshots/
+│       └── interface.png
 ├── tests/
 │   └── api.test.mjs
 ├── .gitignore
@@ -49,13 +50,22 @@ green-api-qazaqstan-35/
 
 ## Локальный запуск
 
-В корневом каталоге проекта выполните команду:
+Клонируйте репозиторий и перейдите в каталог проекта:
+
+```bash
+git clone https://github.com/ceszet/green-api-qazaqstan-35.git
+cd green-api-qazaqstan-35
+```
+
+Запустите локальный HTTP-сервер:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Откройте [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+Откройте в браузере [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+
+Для остановки сервера нажмите `Ctrl+C`. Установка дополнительных зависимостей не требуется.
 
 ## Работа с приложением
 
