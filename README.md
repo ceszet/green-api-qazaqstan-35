@@ -2,6 +2,12 @@
 
 Статическое веб-приложение для проверки методов WhatsApp GREEN-API, реализованное в рамках тестового задания.
 
+**Демонстрация:** [GREEN-API QAZAQSTAN 35](https://ceszet.github.io/green-api-qazaqstan-35/)
+
+## Интерфейс
+
+![GREEN-API QAZAQSTAN 35](docs/screenshots/interface.png)
+
 ## Возможности
 
 | Метод GREEN-API | HTTP | Назначение |
